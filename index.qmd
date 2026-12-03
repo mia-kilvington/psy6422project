@@ -1,0 +1,6 @@
+---
+title: "Mia Kilvington PSY6422 Project"
+author: "Mia Kilvington"
+format: html
+editor: visual
+---
