@@ -4,3 +4,81 @@ author: "Mia Kilvington"
 format: html
 editor: visual
 ---
+
+# Divorce Rates in response to Social Changes
+
+## Data Origin
+
+The divorce rate data I have used in this project was sourced from the UK Office for National Statistics (2025). [Marriages and Divorces \| Our World in Data](https://ourworldindata.org/marriages-and-divorces) It explores divorce patterns from fewer than five to fewer than fifty years, while also showing the year of marriage. I chose this dataset because it allows for comparisons between different marriage cohorts.
+
+For this project, I have selected two categories of the length of marriage ending in divorce: \<5 years and \<20 years, to draw comparisons between relatively early divorce and longer marriages which have broken down.
+
+**Research question**
+
+This project investigates whether the rise in divorce rates between 1965 and 1985 may be partially explained by the influence of second-wave feminism and the Women’s Liberation Movement. The analysis of this period allows for the influence of impactful social events such as the 1969 divorce reform act, the 1976 domestic violence and matrimonial proceedings act and covers a time where women gained financial dependency, making them more able to leave unhappy marriages.
+
+## Data Preparation
+
+First I loaded in the required packages for data preparation.
+
+```{r}
+#| message: FALSE
+library(tidyverse)
+library(data.table)
+```
+
+Next, I loaded in the data.
+
+```{r}
+#| message: FALSE
+mydata <- fread("psy6422project/dataset/marriages-uk-ended-in-divorce.csv")
+
+```
+
+Then, I viewed data to see what headings there are.
+
+```{r}
+head(mydata)
+```
+
+There is a column which shows the share (%) of marriages which ended in divorce by selected anniversary years, which will be used for the research question.
+
+## Visualisation
+
+```{r}
+
+library(ggplot2)
+
+mydatafiltered <- mydata %>%
+  filter(Year >= 1965 & Year <= 1985)%>%
+  filter(Entity == "< 5 years" | Entity == "< 20 years")
+
+mydatafiltered$Entity <- as.factor(mydatafiltered$Entity)
+
+names(mydatafiltered) <- c("entity", "year", "divorce")
+
+ggplot(mydatafiltered, aes(x = year, y = divorce)) +
+  geom_line(aes(group = entity, colour = entity)) +
+  geom_vline(xintercept = 1971, linetype = "dashed", colour = "grey") +
+  geom_vline(xintercept = 1976, linetype = "dashed", colour = "grey") +
+  scale_colour_manual(values= c("blue","red"))+
+    labs(
+    title = "Divorce Patterns Between 1965 and 1985",
+    x = "Year",
+    y = "Percentage of Divorces",
+    colour = "Marriage Duration"
+  ) +
+  theme_bw()
+```
+
+This graph shows clearly that divorce rates largely increased in both groups across the entire 20-year period, but especially in marriages lasting \< 20 years, which showed a steeper line on the line graph. The clear separation between \< 5 year marriages and \< 20 year marriages shows that comparatively longer marriages ended in divorce in this time period.
+
+## Conclusion
+
+This data has provided useful information for divorce rate comparisons between marriages lasting \< 5 years and \< 20 years, between the years 1965-1985. From the evidence, alongside research about the Women's Liberation Movement around the 60's-80's, we can infer that the rise of feminist movements and subsequent acts such as the 1969 divorce reform act and the 1976 domestic violence and matrimonial proceedings act may have helped increase the amount of divorces during this time period. **WHY?**
+
+However, a limitation of this evidence is that the data set only records marriages ended in divorce, not accounting for intact marriages or couples who have separated without legally divorcing. Therefore, the overall likelihood of divorce is not exactly reported in the data. limiting the reliability of the findings.
+
+To conclude, the analysis shows there are clearly more divorces among marriages \< 20 years in comparison to marriages lasting \< 5 years, across the 1965-1985 time period. The visualisation of this data helped to clearly show the overall difference between the different lengths of marriage, while providing additional data about legally enforced acts which may have contributed to the steady increase of divorces, allowing for inferences about how social changes can affect divorce rates.
+
+Overall, the findings support the claim that divorce rates largely increased in the given time period, while also allowing us to consider that this increase could be helped by large societal changes which occurred during this time.
