@@ -46,18 +46,24 @@ There is a column which shows the share (%) of marriages which ended in divorce 
 ## Visualisation
 
 ```{r}
-
+# load in required packages. plotly allows us to convert graph into an interactive version
 library(ggplot2)
+library(plotly)
 
+# create a new dataset. filter so only years 1965-1985 are included
 mydatafiltered <- mydata %>%
   filter(Year >= 1965 & Year <= 1985)%>%
   filter(Entity == "< 5 years" | Entity == "< 20 years")
 
+# convert entity into a factor as working with categorical variables
 mydatafiltered$Entity <- as.factor(mydatafiltered$Entity)
 
+# rename columns
 names(mydatafiltered) <- c("entity", "year", "divorce")
 
-ggplot(mydatafiltered, aes(x = year, y = divorce)) +
+# save the graph as an object, then create graph with desired aesthetics
+mygraph <- ggplot(mydatafiltered, aes(x = year, y = divorce)) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dotted") +
   geom_line(aes(group = entity, colour = entity)) +
   geom_vline(xintercept = 1971, linetype = "dashed", colour = "grey") +
   geom_vline(xintercept = 1976, linetype = "dashed", colour = "grey") +
@@ -69,13 +75,36 @@ ggplot(mydatafiltered, aes(x = year, y = divorce)) +
     colour = "Marriage Duration"
   ) +
   theme_bw()
+
+# create hover labels
+hover_data <- data.frame(
+  year = c(1971, 1976),
+  divorce = c(
+    mean(mydatafiltered$divorce, na.rm = TRUE),
+    mean(mydatafiltered$divorce, na.rm = TRUE)
+  ),
+    label = c(
+      "Divorce Reform Act",
+      "Domestic Violence and Matrimonial Proceedings Act"
+  )
+)
+# add invisible points on graph where the labels will be
+p <- mygraph +
+  geom_point(
+    data = hover_data,
+    aes(x = year, y = divorce, text = label),
+    alpha = 0,
+    inherit.aes = FALSE
+  )
+# convert the saved ggplot graph into an interactive Plotly graph
+ggplotly(p, tooltip = "text")
 ```
 
 This graph shows clearly that divorce rates largely increased in both groups across the entire 20-year period, but especially in marriages lasting \< 20 years, which showed a steeper line on the line graph. The clear separation between \< 5 year marriages and \< 20 year marriages shows that comparatively longer marriages ended in divorce in this time period.
 
-## Conclusion
+**Conclusion**
 
-This data has provided useful information for divorce rate comparisons between marriages lasting \< 5 years and \< 20 years, between the years 1965-1985. From the evidence, alongside research about the Women's Liberation Movement around the 60's-80's, we can infer that the rise of feminist movements and subsequent acts such as the 1969 divorce reform act and the 1976 domestic violence and matrimonial proceedings act may have helped increase the amount of divorces during this time period. **WHY?**
+This data has provided useful information for divorce rate comparisons between marriages lasting \< 5 years and \< 20 years, between the years 1965-1985. From the evidence, alongside research about the Women's Liberation Movement around the 60's-80's, we can infer that the rise of feminist movements and subsequent acts such as the 1969 divorce reform act and the 1976 domestic violence and matrimonial proceedings act may have helped increase the amount of divorces during this time period.
 
 However, a limitation of this evidence is that the data set only records marriages ended in divorce, not accounting for intact marriages or couples who have separated without legally divorcing. Therefore, the overall likelihood of divorce is not exactly reported in the data. limiting the reliability of the findings.
 
