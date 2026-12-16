@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,13 +13,10 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -68,15 +65,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="index_files/libs/clipboard/clipboard.min.js"></script>
 <script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
 <script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="index_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="index_files/libs/quarto-html/popper.min.js"></script>
 <script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="index_files/libs/quarto-html/anchor.min.js"></script>
 <link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="index_files/libs/bootstrap/bootstrap-943e08653f4bd8ac7ab9292bfc489267.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="index_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
 
 <script src="index_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
@@ -99,11 +95,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="fullcontent quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -148,7 +144,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Next, I loaded in the data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mydata <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="st">"psy6422project/dataset/marriages-uk-ended-in-divorce.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mydata <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="st">"dataset/marriages-uk-ended-in-divorce.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Then, I viewed data to see what headings there are.</p>
 <div class="cell">
@@ -250,8 +246,8 @@ label), : Ignoring unknown aesthetics: text</code></pre>
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-a4a6e07e0673200b5a6a" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-a4a6e07e0673200b5a6a">{"x":{"data":[{"x":[1965,1965.253164556962,1965.506329113924,1965.7594936708861,1966.0126582278481,1966.2658227848101,1966.5189873417721,1966.7721518987341,1967.0253164556962,1967.2784810126582,1967.5316455696202,1967.7848101265822,1968.0379746835442,1968.2911392405063,1968.5443037974683,1968.7974683544303,1969.0506329113923,1969.3037974683543,1969.5569620253164,1969.8101265822784,1970.0632911392406,1970.3164556962026,1970.5696202531647,1970.8227848101267,1971.0759493670887,1971.3291139240507,1971.5822784810127,1971.8354430379748,1972.0886075949368,1972.3417721518988,1972.5949367088608,1972.8481012658228,1973.1012658227849,1973.3544303797469,1973.6075949367089,1973.8607594936709,1974.1139240506329,1974.367088607595,1974.620253164557,1974.873417721519,1975.126582278481,1975.379746835443,1975.632911392405,1975.8860759493671,1976.1392405063291,1976.3924050632911,1976.6455696202531,1976.8987341772151,1977.1518987341772,1977.4050632911392,1977.6582278481012,1977.9113924050632,1978.1645569620252,1978.4177215189873,1978.6708860759493,1978.9240506329113,1979.1772151898733,1979.4303797468353,1979.6835443037974,1979.9367088607596,1980.1898734177216,1980.4430379746836,1980.6962025316457,1980.9493670886077,1981.2025316455697,1981.4556962025317,1981.7088607594937,1981.9620253164558,1982.2151898734178,1982.4683544303798,1982.7215189873418,1982.9746835443038,1983.2278481012659,1983.4810126582279,1983.7341772151899,1983.9873417721519,1984.2405063291139,1984.493670886076,1984.746835443038,1985],"y":[12.335281385281178,12.482429174201116,12.629576963121053,12.776724752040991,12.923872540960929,13.071020329880866,13.218168118800804,13.365315907720742,13.51246369664068,13.659611485560617,13.806759274480555,13.953907063400493,14.101054852320431,14.248202641240368,14.395350430160306,14.542498219080244,14.689646008000182,14.836793796920119,14.983941585840057,15.131089374759995,15.27823716368016,15.425384952600098,15.572532741520035,15.719680530439973,15.866828319359911,16.013976108279849,16.161123897199786,16.308271686119724,16.455419475039662,16.6025672639596,16.749715052879537,16.896862841799475,17.044010630719413,17.191158419639351,17.338306208559288,17.485453997479226,17.632601786399164,17.779749575319101,17.926897364239039,18.074045153158977,18.221192942078915,18.368340730998852,18.51548851991879,18.662636308838728,18.809784097758666,18.956931886678603,19.104079675598541,19.251227464518479,19.398375253438417,19.545523042358354,19.692670831278292,19.83981862019823,19.986966409118168,20.134114198038105,20.281261986958043,20.428409775877981,20.575557564797919,20.722705353717856,20.869853142637794,21.017000931557959,21.164148720477897,21.311296509397835,21.458444298317772,21.60559208723771,21.752739876157648,21.899887665077586,22.047035453997523,22.194183242917461,22.341331031837399,22.488478820757337,22.635626609677274,22.782774398597212,22.92992218751715,23.077069976437087,23.224217765357025,23.371365554276963,23.518513343196901,23.665661132116838,23.812808921036776,23.959956709956714],"text":"","type":"scatter","mode":"lines","name":"fitted values","line":{"width":3.7795275590551185,"color":"rgba(51,102,255,1)","dash":"dot"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985],"y":[21.699999999999999,22.899999999999999,23.600000000000001,24.600000000000001,25.100000000000001,26.600000000000001,26.699999999999999,27,28.5,29.600000000000001,30.199999999999999,30.899999999999999,32,32.700000000000003,33.299999999999997,33.799999999999997,34.100000000000001,34.799999999999997,35.299999999999997,35.700000000000003,36.100000000000001],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,255,1)","dash":"solid"},"hoveron":"points","name":"< 20 years","legendgroup":"< 20 years","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985],"y":[1.8999999999999999,2.2000000000000002,2.7000000000000002,3.5,3.8999999999999999,4.5,4.9000000000000004,5.2999999999999998,5.7999999999999998,6.4000000000000004,7,7.5999999999999996,8,8.3000000000000007,8.4000000000000004,8.5,8.5999999999999996,9.3000000000000007,9.9000000000000004,10.1,10.199999999999999],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(255,0,0,1)","dash":"solid"},"hoveron":"points","name":"< 5 years","legendgroup":"< 5 years","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1971,1971],"y":[0.18999999999999972,37.810000000000002],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(190,190,190,1)","dash":"dash"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1976,1976],"y":[0.18999999999999972,37.810000000000002],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(190,190,190,1)","dash":"dash"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1971,1976],"y":[18.147619047619049,18.147619047619049],"text":["Divorce Reform Act","Domestic Violence and Matrimonial Proceedings Act"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":0,"size":5.6692913385826778,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Divorce Patterns Between 1965 and 1985","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[1964,1986],"tickmode":"array","ticktext":["1965","1970","1975","1980","1985"],"tickvals":[1965,1970,1975,1980,1985],"categoryorder":"array","categoryarray":["1965","1970","1975","1980","1985"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Year","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.18999999999999972,37.810000000000002],"tickmode":"array","ticktext":["10","20","30"],"tickvals":[10,20,30],"categoryorder":"array","categoryarray":["10","20","30"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Percentage of Divorces","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":"rgba(255,255,255,1)","line":{"color":"rgba(51,51,51,1)","width":0.66417600664176002,"linetype":"solid"},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":1,"y0":0,"y1":1}],"showlegend":true,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"Marriage Duration","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"bb865196f47":{"x":{},"y":{},"type":"scatter"},"bb86ebe1b8a":{"x":{},"y":{},"colour":{}},"bb844016cb8":{"xintercept":{}},"bb8402e12b":{"xintercept":{}},"bb85f89261d":{"x":{},"y":{},"text":{}}},"cur_data":"bb865196f47","visdat":{"bb865196f47":["function (y) ","x"],"bb86ebe1b8a":["function (y) ","x"],"bb844016cb8":["function (y) ","x"],"bb8402e12b":["function (y) ","x"],"bb85f89261d":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-c893e061b907e7fa44e4" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-c893e061b907e7fa44e4">{"x":{"data":[{"x":[1965,1965.253164556962,1965.506329113924,1965.7594936708861,1966.0126582278481,1966.2658227848101,1966.5189873417721,1966.7721518987341,1967.0253164556962,1967.2784810126582,1967.5316455696202,1967.7848101265822,1968.0379746835442,1968.2911392405063,1968.5443037974683,1968.7974683544303,1969.0506329113923,1969.3037974683543,1969.5569620253164,1969.8101265822784,1970.0632911392406,1970.3164556962026,1970.5696202531647,1970.8227848101267,1971.0759493670887,1971.3291139240507,1971.5822784810127,1971.8354430379748,1972.0886075949368,1972.3417721518988,1972.5949367088608,1972.8481012658228,1973.1012658227849,1973.3544303797469,1973.6075949367089,1973.8607594936709,1974.1139240506329,1974.367088607595,1974.620253164557,1974.873417721519,1975.126582278481,1975.379746835443,1975.632911392405,1975.8860759493671,1976.1392405063291,1976.3924050632911,1976.6455696202531,1976.8987341772151,1977.1518987341772,1977.4050632911392,1977.6582278481012,1977.9113924050632,1978.1645569620252,1978.4177215189873,1978.6708860759493,1978.9240506329113,1979.1772151898733,1979.4303797468353,1979.6835443037974,1979.9367088607596,1980.1898734177216,1980.4430379746836,1980.6962025316457,1980.9493670886077,1981.2025316455697,1981.4556962025317,1981.7088607594937,1981.9620253164558,1982.2151898734178,1982.4683544303798,1982.7215189873418,1982.9746835443038,1983.2278481012659,1983.4810126582279,1983.7341772151899,1983.9873417721519,1984.2405063291139,1984.493670886076,1984.746835443038,1985],"y":[12.335281385281178,12.482429174201116,12.629576963121053,12.776724752040991,12.923872540960929,13.071020329880866,13.218168118800804,13.365315907720742,13.51246369664068,13.659611485560617,13.806759274480555,13.953907063400493,14.101054852320431,14.248202641240368,14.395350430160306,14.542498219080244,14.689646008000182,14.836793796920119,14.983941585840057,15.131089374759995,15.27823716368016,15.425384952600098,15.572532741520035,15.719680530439973,15.866828319359911,16.013976108279849,16.161123897199786,16.308271686119724,16.455419475039662,16.6025672639596,16.749715052879537,16.896862841799475,17.044010630719413,17.191158419639351,17.338306208559288,17.485453997479226,17.632601786399164,17.779749575319101,17.926897364239039,18.074045153158977,18.221192942078915,18.368340730998852,18.51548851991879,18.662636308838728,18.809784097758666,18.956931886678603,19.104079675598541,19.251227464518479,19.398375253438417,19.545523042358354,19.692670831278292,19.83981862019823,19.986966409118168,20.134114198038105,20.281261986958043,20.428409775877981,20.575557564797919,20.722705353717856,20.869853142637794,21.017000931557959,21.164148720477897,21.311296509397835,21.458444298317772,21.60559208723771,21.752739876157648,21.899887665077586,22.047035453997523,22.194183242917461,22.341331031837399,22.488478820757337,22.635626609677274,22.782774398597212,22.92992218751715,23.077069976437087,23.224217765357025,23.371365554276963,23.518513343196901,23.665661132116838,23.812808921036776,23.959956709956714],"text":"","type":"scatter","mode":"lines","name":"fitted values","line":{"width":3.7795275590551185,"color":"rgba(51,102,255,1)","dash":"dot"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985],"y":[21.699999999999999,22.899999999999999,23.600000000000001,24.600000000000001,25.100000000000001,26.600000000000001,26.699999999999999,27,28.5,29.600000000000001,30.199999999999999,30.899999999999999,32,32.700000000000003,33.299999999999997,33.799999999999997,34.100000000000001,34.799999999999997,35.299999999999997,35.700000000000003,36.100000000000001],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,255,1)","dash":"solid"},"hoveron":"points","name":"< 20 years","legendgroup":"< 20 years","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985],"y":[1.8999999999999999,2.2000000000000002,2.7000000000000002,3.5,3.8999999999999999,4.5,4.9000000000000004,5.2999999999999998,5.7999999999999998,6.4000000000000004,7,7.5999999999999996,8,8.3000000000000007,8.4000000000000004,8.5,8.5999999999999996,9.3000000000000007,9.9000000000000004,10.1,10.199999999999999],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(255,0,0,1)","dash":"solid"},"hoveron":"points","name":"< 5 years","legendgroup":"< 5 years","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1971,1971],"y":[0.18999999999999972,37.810000000000002],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(190,190,190,1)","dash":"dash"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1976,1976],"y":[0.18999999999999972,37.810000000000002],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(190,190,190,1)","dash":"dash"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1971,1976],"y":[18.147619047619049,18.147619047619049],"text":["Divorce Reform Act","Domestic Violence and Matrimonial Proceedings Act"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":0,"size":5.6692913385826778,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Divorce Patterns Between 1965 and 1985","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[1964,1986],"tickmode":"array","ticktext":["1965","1970","1975","1980","1985"],"tickvals":[1965,1970,1975,1980,1985],"categoryorder":"array","categoryarray":["1965","1970","1975","1980","1985"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Year","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.18999999999999972,37.810000000000002],"tickmode":"array","ticktext":["10","20","30"],"tickvals":[10,20,30],"categoryorder":"array","categoryarray":["10","20","30"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Percentage of Divorces","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":"rgba(255,255,255,1)","line":{"color":"rgba(51,51,51,1)","width":0.66417600664176002,"linetype":"solid"},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":1,"y0":0,"y1":1}],"showlegend":true,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"Marriage Duration","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"125c7d31b5":{"x":{},"y":{},"type":"scatter"},"125ccd1dbe":{"x":{},"y":{},"colour":{}},"125c16f21f2e":{"xintercept":{}},"125c3f2338b7":{"xintercept":{}},"125c7555625a":{"x":{},"y":{},"text":{}}},"cur_data":"125c7d31b5","visdat":{"125c7d31b5":["function (y) ","x"],"125ccd1dbe":["function (y) ","x"],"125c16f21f2e":["function (y) ","x"],"125c3f2338b7":["function (y) ","x"],"125c7555625a":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>This graph shows clearly that divorce rates largely increased in both groups across the entire 20-year period, but especially in marriages lasting &lt; 20 years, which showed a steeper line on the line graph. The clear separation between &lt; 5 year marriages and &lt; 20 year marriages shows that comparatively longer marriages ended in divorce in this time period.</p>
@@ -343,8 +339,7 @@ label), : Ignoring unknown aesthetics: text</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -353,69 +348,8 @@ label), : Ignoring unknown aesthetics: text</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -429,7 +363,6 @@ label), : Ignoring unknown aesthetics: text</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -592,54 +525,44 @@ label), : Ignoring unknown aesthetics: text</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -737,9 +660,6 @@ label), : Ignoring unknown aesthetics: text</code></pre>
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

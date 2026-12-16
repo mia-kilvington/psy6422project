@@ -9,17 +9,19 @@ editor: visual
 
 ## Data Origin
 
-The divorce rate data I have used in this project was sourced from the UK Office for National Statistics (2025). [Marriages and Divorces \| Our World in Data](https://ourworldindata.org/marriages-and-divorces) It explores divorce patterns from fewer than five to fewer than fifty years, while also showing the year of marriage. I chose this dataset because it allows for comparisons between different marriage cohorts.
+The divorce rate data I have used in this project was sourced from the UK Office for National Statistics (2025; [Marriages and Divorces \| Our World in Data](https://ourworldindata.org/marriages-and-divorces)). It explores divorce patterns across a range of marriage durations, from fewer than five to fewer than fifty years, while also showing the year of marriage. I chose this dataset because it allows for comparisons between different marriage durations over time.
 
-For this project, I have selected two categories of the length of marriage ending in divorce: \<5 years and \<20 years, to draw comparisons between relatively early divorce and longer marriages which have broken down.
+For this project, I have selected two categories of the length of marriage ending in divorce: less than 5 years and less than 20 years. This allows for comparisons between relatively early divorce and longer marriages which have broken down.
 
-**Research question**
+## Research Question
 
-This project investigates whether the rise in divorce rates between 1965 and 1985 may be partially explained by the influence of second-wave feminism and the Women’s Liberation Movement. The analysis of this period allows for the influence of impactful social events such as the 1969 divorce reform act, the 1976 domestic violence and matrimonial proceedings act and covers a time where women gained financial dependency, making them more able to leave unhappy marriages.
+Did the rise of second-wave feminism and the Women's Liberation Movement contribute to an increase in divorce rates in England and Wales between 1965 and 1985?
+
+This project investigates whether the change in divorce rates in this period may be partially explained by the influence of second-wave feminism and the Women’s Liberation Movement. The analysis of this period allows for the influence of significant social and legal developments such as the 1969 Divorce Reform Act and the 1976 Domestic Violence and Matrimonial Proceedings Act. It also covers a time where women gained financial independence which would therefore make it easier for them to leave unhappy marriages.
 
 ## Data Preparation
 
-First I loaded in the required packages for data preparation.
+First, I loaded in the required packages for data preparation.
 
 ```{r}
 #| message: FALSE
@@ -31,21 +33,22 @@ Next, I loaded in the data.
 
 ```{r}
 #| message: FALSE
-mydata <- fread("psy6422project/dataset/marriages-uk-ended-in-divorce.csv")
+mydata <- fread("dataset/marriages-uk-ended-in-divorce.csv")
 
 ```
 
-Then, I viewed data to see what headings there are.
+I then viewed the data to see the headings.
 
 ```{r}
 head(mydata)
 ```
 
-There is a column which shows the share (%) of marriages which ended in divorce by selected anniversary years, which will be used for the research question.
+The dataset has a column which shows the percentage of marriages which ended in divorce by selected anniversary years. This variable will be used to investigate the research question.
 
 ## Visualisation
 
 ```{r}
+#| message: FALSE, warning: FALSE
 # load in required packages. plotly allows us to convert graph into an interactive version
 library(ggplot2)
 library(plotly)
@@ -100,14 +103,36 @@ p <- mygraph +
 ggplotly(p, tooltip = "text")
 ```
 
-This graph shows clearly that divorce rates largely increased in both groups across the entire 20-year period, but especially in marriages lasting \< 20 years, which showed a steeper line on the line graph. The clear separation between \< 5 year marriages and \< 20 year marriages shows that comparatively longer marriages ended in divorce in this time period.
+The graph shows that the cumulative percentage of marriages ending in divorce increased across both marriage cohorts; the less than 20 years category consistently showed a higher percentage than the less than 5 years category. This clear separation is expected as the less than 20 years category also includes marriages which ended in divorce within the first 5 years, as well as all marriage durations in between. Therefore, this visualisation demonstrates that the cumulative proportion of marriages ending in divorce is higher in longer marriage durations in this time period.
 
-**Conclusion**
+## Conclusion
 
-This data has provided useful information for divorce rate comparisons between marriages lasting \< 5 years and \< 20 years, between the years 1965-1985. From the evidence, alongside research about the Women's Liberation Movement around the 60's-80's, we can infer that the rise of feminist movements and subsequent acts such as the 1969 divorce reform act and the 1976 domestic violence and matrimonial proceedings act may have helped increase the amount of divorces during this time period.
+### Limitations
 
-However, a limitation of this evidence is that the data set only records marriages ended in divorce, not accounting for intact marriages or couples who have separated without legally divorcing. Therefore, the overall likelihood of divorce is not exactly reported in the data. limiting the reliability of the findings.
+A limitation of this project is that the dataset only shows cumulative percentages of marriages ending in divorce without accounting for couples who separated without legally divorcing. Therefore, the data cannot fully show the true percentage of marital breakdowns in this period. Furthermore, the dataset cannot fully establish whether social movements or changes in legislation directly caused any observed changes. It can suggest that the changes may be influenced by these factors, but cannot prove causation.
 
-To conclude, the analysis shows there are clearly more divorces among marriages \< 20 years in comparison to marriages lasting \< 5 years, across the 1965-1985 time period. The visualisation of this data helped to clearly show the overall difference between the different lengths of marriage, while providing additional data about legally enforced acts which may have contributed to the steady increase of divorces, allowing for inferences about how social changes can affect divorce rates.
+For future research, the inclusion of additional data about non-legal separations would be helpful in forming a more accurate picture of how many marriages were affected in this period of social change.
 
-Overall, the findings support the claim that divorce rates largely increased in the given time period, while also allowing us to consider that this increase could be helped by large societal changes which occurred during this time.
+### Summary
+
+This data has provided useful information for divorce rate comparisons between marriages lasting less than 5 years and less than 20 years, between the years 1965 and 1985. From the evidence, alongside research into the Women's Liberation Movement around the 1960s-1980s, we can infer that the rise of feminist movements and subsequent legislation, such as the 1969 Divorce Reform Act and the 1976 Domestic Violence and Matrimonial Proceedings Act, may have contributed to an increase in the amount of divorces during this period.
+
+To conclude, the analysis shows there were notably more divorces among marriages lasting less than 20 years in comparison to marriages lasting less than 5 years across the 1965-1985 time period. The visualisation of this data helped to clearly demonstrate the overall difference between the different marriage durations, while providing additional historical context about legislation which may have contributed to the steady divorce rate increase. This allows us to draw inferences about how social change can affect divorce rates.
+
+Overall, the findings support the claim that divorce rates largely increased in the given time period across the examined marriage cohorts. This increase may have been influenced by significant social changes, including the growing influence of feminist movements and changes in divorce legislation.
+
+## AI Declaration
+
+I used AI in accordance with the University of Sheffield's guidelines. Here are examples of how I used AI:
+
+- I used AI when I couldn't find on the lecture slides how to hide warning messages on R when I uploaded it to GitHub.
+
+- I also used AI to explain why certain errors appeared, which helped me understand exactly where I went wrong in the code and therefore I could pinpoint any mistakes I made and fix them.
+
+## References
+
+The data I used in this project is sourced from the UK Office for National Statistics, processed by Our World in Data, specifically covering England and Wales.
+
+Ortiz-Ospina, E., & Roser, M. (2020). Marriages and divorces. *Our World in Data*. https://ourworldindata.org/marriages-and-divorces
+
+UK Office for National Statistics. (2025). Share of marriages in England and Wales that ended in divorce \[Dataset\]. Our World in Data. [https://archive.ourworldindata.org/20261211-132346/grapher/marriages-uk-ended-in-divorce.html ](https://archive.ourworldindata.org/20261211-132346/grapher/marriages-uk-ended-in-divorce.html?utm_source=chatgpt.com)
