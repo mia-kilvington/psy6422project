@@ -48,7 +48,8 @@ The dataset has a column which shows the percentage of marriages which ended in 
 ## Visualisation
 
 ```{r}
-#| message: FALSE, warning: FALSE
+#| message: FALSE
+#| warning: FALSE
 # load in required packages. plotly allows us to convert graph into an interactive version
 library(ggplot2)
 library(plotly)
